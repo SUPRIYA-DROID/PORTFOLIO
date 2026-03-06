@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { highlights, profile, skills } from "@/lib/site-data";
+import type { ReactNode } from "react";
 
 // Reusable info card component
-const InfoCard = ({ icon, text }: { icon: JSX.Element; text: string }) => (
+const InfoCard = ({ icon, text }: { icon: ReactNode; text: string }) => (
   <motion.div
     whileHover={{ y: -2, scale: 1.02 }}
     className="flex items-center gap-3 rounded-xl border border-primary-olive/20 bg-primary-olive/5 px-3 py-3 transition-all duration-300 hover:border-primary-olive/40 hover:bg-primary-olive/10 hover:shadow-md"
