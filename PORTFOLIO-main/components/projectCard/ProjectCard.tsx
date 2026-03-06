@@ -43,7 +43,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ delay: index * 0.07, duration: 0.55 }}
       whileHover={{ y: -6, scale: 1.01 }}
-      className={`premium-card group mb-6 break-inside-avoid rounded-2xl ${sizeClass} border border-border/90 transition-all duration-300 hover:shadow-[0_18px_45px_-28px_rgba(63,74,52,0.55)] hover:[box-shadow:0_0_0_1px_rgba(107,119,85,0.35),0_18px_45px_-28px_rgba(63,74,52,0.55)]`}
+      className={`premium-card group mb-6 break-inside-avoid rounded-2xl ${sizeClass} border-2 border-primary-olive/15 transition-all duration-300 hover:border-primary-olive/40 hover:shadow-[0_18px_45px_-28px_rgba(63,74,52,0.55)] hover:[box-shadow:0_0_0_2px_rgba(107,119,85,0.35),0_18px_45px_-28px_rgba(63,74,52,0.55)]`}
     >
       <h3 className="font-heading text-2xl font-extrabold tracking-tight text-text-primary">{project.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-text-secondary">{project.description}</p>
@@ -52,7 +52,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {project.tech.map((item) => (
           <li
             key={`${project.title}-${item}`}
-            className="rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-semibold text-text-secondary"
+            className="rounded-full border border-primary-olive/30 bg-primary-olive/10 px-2.5 py-1 text-[11px] font-semibold text-text-primary transition-all duration-300 hover:border-primary-olive/50 hover:bg-primary-olive/15"
           >
             {item}
           </li>
@@ -63,14 +63,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <Link
           href={project.githubUrl}
           aria-label={`${project.title} GitHub repository`}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-text-primary transition-all duration-300 hover:border-primary-olive hover:text-primary-olive"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-primary-olive/30 bg-background text-text-primary transition-all duration-300 hover:border-primary-olive hover:bg-primary-olive/10 hover:text-primary-olive"
         >
           <GithubIcon />
         </Link>
         <Link
           href={project.liveUrl}
           aria-label={`${project.title} live demo`}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary-olive bg-white text-text-primary transition-all duration-300 hover:bg-primary-olive hover:text-white"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-primary-olive bg-primary-olive text-white shadow-md shadow-primary-olive/25 transition-all duration-300 hover:bg-primary-olive/90 hover:shadow-lg hover:shadow-primary-olive/30"
         >
           <ExternalIcon />
         </Link>

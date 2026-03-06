@@ -41,9 +41,9 @@ export function Sidebar() {
   const activeSection = useActiveSection(navItems.map((item) => item.id));
 
   return (
-    <aside className="premium-card relative rounded-3xl p-5 sm:p-6 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-auto">
+    <aside className="premium-card relative rounded-3xl border-2 border-primary-olive/15 p-5 sm:p-6 lg:fixed lg:left-8 lg:top-6 lg:h-[calc(100vh-3rem)] lg:w-[calc(30%-2rem)] lg:max-w-md lg:overflow-auto">
       <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="relative overflow-hidden rounded-2xl border-2 border-primary-olive/20 bg-card">
           <Image
             src="/profile.jpg"
             alt={profile.name}
@@ -94,7 +94,7 @@ export function Sidebar() {
               rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
               aria-label={item.label}
               whileHover={{ y: -2, scale: 1.04 }}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-text-primary transition-colors hover:border-primary-olive hover:text-primary-olive"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary-olive/30 bg-background text-text-primary transition-all duration-300 hover:border-primary-olive hover:bg-primary-olive/10 hover:text-primary-olive hover:shadow-md hover:shadow-primary-olive/20"
             >
               {item.icon}
             </motion.a>

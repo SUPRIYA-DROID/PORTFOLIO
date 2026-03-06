@@ -28,8 +28,8 @@ function MailIcon() {
 export function Footer() {
   return (
     <footer className="py-8">
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-5 rounded-2xl border border-border/80 bg-card/60 px-4 py-5 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
-        <p className="text-sm text-text-secondary">Built with ❤️ by Supriya</p>
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-5 rounded-2xl border-2 border-primary-olive/20 bg-card/60 px-4 py-5 text-center shadow-lg shadow-primary-olive/5 sm:px-6 md:flex-row md:text-left lg:px-8">
+        <p className="text-sm font-medium text-text-secondary">Built with <span className="text-primary-olive">❤️</span> by <span className="font-semibold text-primary-olive">Supriya</span></p>
         <div className="flex items-center gap-3">
           <SocialIconLink href={socialLinks.linkedIn} label="LinkedIn" icon={<LinkedInIcon />} />
           <SocialIconLink href={socialLinks.github} label="GitHub" icon={<GitHubIcon />} />

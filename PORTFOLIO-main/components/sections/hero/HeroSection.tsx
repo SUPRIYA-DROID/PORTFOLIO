@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { useState } from "react";
 import { profile } from "@/lib/site-data";
 
 const heroStagger: Variants = {
@@ -25,6 +25,22 @@ const heroItem: Variants = {
 };
 
 export function HeroSection() {
+  const [activeButton, setActiveButton] = useState<string | null>(null);
+
+  const handleButtonClick = (buttonId: string) => {
+    setActiveButton(buttonId);
+  };
+
+  const getButtonClass = (buttonId: string) => {
+    const baseClass = "inline-flex min-w-[10rem] items-center justify-center rounded-full border-2 px-6 py-3 text-sm font-bold transition-all duration-300 hover:scale-105";
+    
+    if (activeButton === buttonId) {
+      return `${baseClass} border-primary-olive bg-primary-olive text-white shadow-lg shadow-primary-olive/30`;
+    }
+    
+    return `${baseClass} border-border bg-background text-text-primary hover:border-primary-olive/50 hover:shadow-md dark:border-border dark:bg-background dark:text-text-primary`;
+  };
+
   return (
     <section id="hero" className="relative scroll-mt-24 py-20" aria-labelledby="hero-title">
       <motion.span
@@ -56,11 +72,27 @@ export function HeroSection() {
           <motion.p variants={heroItem} className="mt-3 max-w-xl text-base text-text-secondary">{profile.valueStatement}</motion.p>
 
           <motion.div variants={heroItem} className="mt-8 flex flex-wrap items-center gap-4">
-            <MagneticButton href="#projects">View Projects</MagneticButton>
-            <MagneticButton href="#contact">Contact Me</MagneticButton>
-            <MagneticButton href={profile.resumeUrl}>
+            <a
+              href="#projects"
+              onClick={() => handleButtonClick('projects')}
+              className={getButtonClass('projects')}
+            >
+              View Projects
+            </a>
+            <a
+              href="#contact"
+              onClick={() => handleButtonClick('contact')}
+              className={getButtonClass('contact')}
+            >
+              Contact Me
+            </a>
+            <a
+              href={profile.resumeUrl}
+              onClick={() => handleButtonClick('resume')}
+              className={getButtonClass('resume')}
+            >
               Download Resume
-            </MagneticButton>
+            </a>
           </motion.div>
         </motion.div>
       </div>

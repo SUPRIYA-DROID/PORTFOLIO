@@ -33,7 +33,7 @@ export function MagneticButton({ href, children, className = "" }: MagneticButto
       href={href}
       onMouseMove={onMouseMove}
       onMouseLeave={reset}
-      className={`inline-flex min-w-[10rem] items-center justify-center rounded-full border border-[#DADADA] bg-white px-6 py-3 text-sm font-medium text-[#1E1E1E] transition-all duration-300 hover:scale-105 hover:border-[#6B7755] hover:bg-[#6B7755] hover:text-white hover:shadow-lg ${className}`}
+      className={`inline-flex min-w-[10rem] items-center justify-center rounded-full border-2 border-primary-olive/30 bg-white px-6 py-3 text-sm font-medium text-text-primary transition-all duration-300 hover:scale-105 hover:border-primary-olive hover:bg-primary-olive/10 hover:text-primary-olive hover:shadow-lg hover:shadow-primary-olive/20 ${className}`}
     >
       {children}
     </Link>

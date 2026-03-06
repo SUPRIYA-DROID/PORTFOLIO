@@ -11,9 +11,9 @@ export default function Home() {
   return (
     <>
       <ScrollProgress />
-      <main className="mx-auto grid w-full max-w-[1400px] gap-8 overflow-x-hidden px-4 py-6 sm:px-6 lg:grid-cols-[30%_70%] lg:px-8 lg:py-8">
+      <main className="mx-auto w-full max-w-[1400px] overflow-x-hidden px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <Sidebar />
-        <div className="min-w-0">
+        <div className="min-w-0 lg:ml-[calc(30%+2rem)]">
           <HeroSection />
           <AboutSection />
           <EducationSection />
